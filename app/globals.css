@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0E1116;
+  color: #E8EAED;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(245, 166, 35, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(53, 196, 138, 0.05), transparent 40%);
+}
+
+::selection {
+  background: #F5A623;
+  color: #0E1116;
+}
+
+/* status LED */
+.led {
+  box-shadow: 0 0 0 3px rgba(53, 196, 138, 0.12);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.led-pulse {
+  animation: blink 2.2s ease-in-out infinite;
+}
+
+/* scrollbar for chat panel */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #2A303A;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 2px;
+}
